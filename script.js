@@ -242,11 +242,15 @@ document.addEventListener('keydown', (event) => {
   }
 });
 // Native modal dialog provides focus trapping and Escape-to-close behavior.
-const patchNoteDialog = document.getElementById('patch-note-dialog');
-document.getElementById('patch-note-open').addEventListener('click', () => patchNoteDialog.showModal());
-document.getElementById('patch-note-close').addEventListener('click', () => patchNoteDialog.close());
-patchNoteDialog.addEventListener('click', event => {
-  if (event.target !== patchNoteDialog) return;
-  const bounds = patchNoteDialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) patchNoteDialog.close();
-});
+for (const name of ['patch-note','help']) {
+  const dialog = document.getElementById(`${name}-dialog`);
+  const trigger = document.getElementById(`${name}-open`);
+  trigger.addEventListener('click', () => dialog.showModal());
+  document.getElementById(`${name}-close`).addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => trigger.focus());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+}
