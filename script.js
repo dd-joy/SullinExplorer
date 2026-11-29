@@ -241,3 +241,12 @@ document.addEventListener('keydown', (event) => {
     settingsToggle.focus();
   }
 });
+// Native modal dialog provides focus trapping and Escape-to-close behavior.
+const patchNoteDialog = document.getElementById('patch-note-dialog');
+document.getElementById('patch-note-open').addEventListener('click', () => patchNoteDialog.showModal());
+document.getElementById('patch-note-close').addEventListener('click', () => patchNoteDialog.close());
+patchNoteDialog.addEventListener('click', event => {
+  if (event.target !== patchNoteDialog) return;
+  const bounds = patchNoteDialog.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) patchNoteDialog.close();
+});
