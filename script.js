@@ -66,6 +66,69 @@ Object.assign(translations.th, {
   archiveDescription: 'สมาชิก S22 ของ tripleS จากประเทศไทย เปิดตัวเมื่อวันที่ 2 เมษายน 2024',
 });
 
+const guideTranslations = {
+  en: [
+    'Nungle · Help',
+    'SullinExplorer brings together videos, photos, and social accounts related to Sullin.',
+    'Search and explore',
+    'Browse the All, Images, Videos, and Social tabs. The profile card appears only in All.',
+    'Use search results and bookmarks to visit related sites. Shopping takes you to the official COSMO shop.',
+    'Images and videos',
+    'Click a source name in Images to hide or show its photos. Gray means hidden. COSMO Objekt is off by default.',
+    'Click a photo to view a larger image and post details in a black panel.',
+    'Photo and video lists update automatically. You can also use the refresh button to load the latest list.',
+    'Click a video title or thumbnail to watch it on YouTube.',
+    'Settings',
+    'Use the gear in the top right to change dark mode, Windows 7 mode, language, and full screen.',
+    'Windows 7 mode adds screen texture effects and a custom cursor.',
+    'Click the language option to cycle through Korean → English → Thai. Your system language is used on your first visit.',
+    'Music Player',
+    'Search for Music to open the player while keeping your current search page.',
+    'Search for a song title, filename, or registered Korean alias to play it immediately. Spaces and letter case are ignored.',
+    'Controls include play/pause, previous/next, seeking, volume, shuffle, and repeat one.',
+    'Drag the title bar to move the window, or drag its edges and corners to resize it. Closing with × or Esc also stops playback.',
+    'The player shows song information, title artwork, and a blurred album background. The bars respond to the actual bass and treble of the music.',
+    'A hidden friend',
+    'Search for 패스블린 or Poppi to summon the character.',
+    'Drag the character with your mouse. Click it four times quickly to make it jump and fall off the screen.',
+  ],
+  th: [
+    'Nungle · คู่มือการใช้งาน',
+    'SullinExplorer รวบรวมวิดีโอ รูปภาพ และบัญชีโซเชียลที่เกี่ยวกับซอลลินไว้ในที่เดียว',
+    'ค้นหาและสำรวจ',
+    'เลือกดูเนื้อหาในแท็บทั้งหมด รูปภาพ วิดีโอ และโซเชียล การ์ดประวัติจะแสดงเฉพาะในแท็บทั้งหมด',
+    'เปิดเว็บไซต์ที่เกี่ยวข้องผ่านผลการค้นหาและบุ๊กมาร์ก แท็บช็อปปิ้งจะพาไปยังร้านค้า COSMO อย่างเป็นทางการ',
+    'รูปภาพและวิดีโอ',
+    'คลิกชื่อแหล่งที่มาในแท็บรูปภาพเพื่อซ่อนหรือแสดงรูปภาพ สีเทาหมายถึงซ่อนอยู่ โดย COSMO Objekt จะปิดไว้เป็นค่าเริ่มต้น',
+    'คลิกรูปภาพเพื่อดูภาพขนาดใหญ่และรายละเอียดโพสต์ในแผงสีดำ',
+    'รายการรูปภาพและวิดีโอจะอัปเดตอัตโนมัติ หรือกดปุ่มรีเฟรชเพื่อโหลดรายการล่าสุดได้',
+    'คลิกชื่อหรือภาพตัวอย่างวิดีโอเพื่อเปิดดูบน YouTube',
+    'การตั้งค่า',
+    'คลิกไอคอนรูปเฟืองมุมขวาบนเพื่อตั้งค่าโหมดมืด โหมด Windows 7 ภาษา และเต็มหน้าจอ',
+    'โหมด Windows 7 จะเพิ่มเอฟเฟกต์พื้นผิวหน้าจอและเคอร์เซอร์แบบพิเศษ',
+    'คลิกตัวเลือกภาษาเพื่อสลับเกาหลี → อังกฤษ → ไทย เมื่อเข้าชมครั้งแรกจะใช้ภาษาของระบบ',
+    'เครื่องเล่นเพลง',
+    'ค้นหาคำว่า Music เพื่อเปิดเครื่องเล่น โดยยังคงหน้าค้นหาเดิมไว้',
+    'ค้นหาชื่อเพลง ชื่อไฟล์ หรือชื่อภาษาเกาหลีที่ลงทะเบียนไว้เพื่อเล่นทันที โดยไม่ต้องสนใจช่องว่างหรือตัวพิมพ์ใหญ่และเล็ก',
+    'รองรับเล่น/หยุดชั่วคราว เพลงก่อนหน้า/ถัดไป เลื่อนตำแหน่งเล่น ปรับเสียง สุ่มเพลง และเล่นเพลงเดียวซ้ำ',
+    'ลากแถบชื่อเพื่อย้ายหน้าต่าง หรือลากขอบและมุมเพื่อปรับขนาด ปิดด้วย × หรือ Esc เพื่อหยุดเพลงด้วย',
+    'แสดงข้อมูลเพลง ภาพตัวอักษรชื่อเพลง และพื้นหลังอัลบั้มแบบเบลอ แถบเสียงจะตอบสนองต่อเสียงทุ้มและเสียงแหลมของเพลงจริง',
+    'เพื่อนที่ซ่อนอยู่',
+    'ค้นหาคำว่า 패스블린 หรือ Poppi เพื่อให้ตัวละครปรากฏขึ้น',
+    'ใช้เมาส์ลากตัวละครได้ คลิกเร็ว ๆ สี่ครั้งเพื่อให้ตัวละครกระโดดแล้วตกออกจากหน้าจอ',
+  ],
+};
+document.querySelectorAll('#help-dialog h2, #help-dialog .patch-note-body p, #help-dialog .patch-note-body h3, #help-dialog .patch-note-body li').forEach((element,index) => {
+  const key = `guide${index}`;
+  element.dataset.i18n = key;
+  translations.ko[key] = element.textContent;
+  translations.en[key] = guideTranslations.en[index];
+  translations.th[key] = guideTranslations.th[index];
+});
+Object.assign(translations.ko, { patchTitle:'패치 노트', siteLaunch:'사이트 배포', closeDialog:'닫기' });
+Object.assign(translations.en, { patchTitle:'Patch Note', siteLaunch:'Site launch', closeDialog:'Close' });
+Object.assign(translations.th, { patchTitle:'บันทึกการอัปเดต', siteLaunch:'เปิดตัวเว็บไซต์', closeDialog:'ปิด' });
+
 let resultCategory = 'all';
 const searchQuery = document.getElementById('search-query');
 const resultItems = [...document.querySelectorAll('.search-result')];
@@ -144,6 +207,9 @@ function setLanguage(language) {
   languageOption.textContent = text.language;
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     element.textContent = text[element.dataset.i18n];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(element => {
+    element.setAttribute('aria-label', text[element.dataset.i18nAria]);
   });
   settingsToggle.setAttribute('aria-label', text.settings);
   settingsPanel.setAttribute('aria-label', text.options);
