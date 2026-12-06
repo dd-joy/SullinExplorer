@@ -5,7 +5,7 @@
   player.className = 'music-window'; player.hidden = true;
   player.setAttribute('role','dialog'); player.setAttribute('aria-label','Sullin Media Player');
   player.innerHTML = `
-    <div class="music-titlebar"><span>♫ Sullin Media Player</span><div><button type="button" data-action="maximize" aria-label="Resize">□</button><button type="button" data-action="close" aria-label="Close">×</button></div></div>
+    <div class="music-titlebar"><span>♫ Sullin Media Player</span><div><button type="button" data-action="minimize" aria-label="Minimize">─</button><button type="button" data-action="maximize" aria-label="Resize">□</button><button type="button" data-action="close" aria-label="Close">×</button></div></div>
     <div class="music-inner">
       <div class="music-menubar">SullinExplorer <span>Music Library</span></div>
       <div class="music-tabs"><strong>Now Playing</strong><span>Music</span><span>Library</span></div>
@@ -21,6 +21,18 @@
       <p id="music-status" role="status"></p>
     </div>`;
   document.body.append(player);
+  const restoreButton = document.createElement('div');
+  restoreButton.className='music-restore';restoreButton.hidden=true;
+  const restoreOpen=document.createElement('button');restoreOpen.type='button';restoreOpen.className='music-restore-open';
+  const restoreClose=document.createElement('button');restoreClose.type='button';restoreClose.className='music-restore-close';restoreClose.textContent='×';
+  restoreButton.append(restoreOpen,restoreClose);
+  const mobileScreen=window.matchMedia('(max-width:740px)');
+  function placeRestoreButton() {
+    if(mobileScreen.matches)document.body.append(restoreButton);
+    else document.querySelector('.browser-tabs').insertBefore(restoreButton,document.querySelector('.browser-new-tab'));
+  }
+  mobileScreen.addEventListener('change',placeRestoreButton);
+  placeRestoreButton();
   for (const edge of ['n','s','e','w','ne','nw','se','sw']) {
     const handle = document.createElement('div');
     handle.className = `music-resize music-resize-${edge}`;
@@ -50,9 +62,9 @@
     if (audioContext.state === 'suspended') await audioContext.resume();
   }
   function animateVisualizer() {
-    if (visualFrame || !analyser || audio.paused) return;
+    if (visualFrame || !analyser || audio.paused || player.hidden) return;
     function draw() {
-      if (audio.paused || audio.ended) { resetVisualizer(); return; }
+      if (audio.paused || audio.ended || player.hidden) { resetVisualizer(); return; }
       analyser.getByteFrequencyData(spectrum);
       const binHz = audioContext.sampleRate / analyser.fftSize;
       const highHz = Math.min(16000,audioContext.sampleRate / 2);
@@ -79,6 +91,7 @@
   const text = () => copy[document.documentElement.lang] || copy.en;
   const time = seconds => Number.isFinite(seconds) ? `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}` : '0:00';
   function playingState() {
+    updateRestoreButton();
     if (audio.paused || audio.ended) resetVisualizer(); else animateVisualizer();
     player.classList.toggle('music-playing', !audio.paused);
     $('[data-action="play"]').textContent = audio.paused ? '▶' : 'Ⅱ';
@@ -110,6 +123,7 @@
   function select(next, start) {
     if (!tracks[next]) return;
     index = next; audio.src = tracks[index].src;
+    updateRestoreButton();
     setAlbumBackground(tracks[index]);
     $('#music-track-title').textContent = tracks[index].title;
     renderTitle(tracks[index]);
@@ -178,10 +192,26 @@
     } catch { if (!silent) status.textContent = text().loadError; }
     finally { loading = false; $('[data-action="refresh"]').disabled = false; }
   }
-  function close() { audio.pause(); player.hidden = true; opened = false; if (wasFocus?.isConnected) wasFocus.focus(); }
+  function updateRestoreButton() {
+    const lang=document.documentElement.lang;
+    const label=lang==='ko'?'음악 플레이어 열기':lang==='th'?'เปิดเครื่องเล่นเพลง':'Open music player';
+    const title=tracks[index]?.title || 'Sullin Media Player';
+    restoreOpen.textContent=`Now Playing ♪ ${title}`;
+    restoreOpen.title=`${label} · ${title}`;restoreOpen.setAttribute('aria-label',`${label} · ${title}`);
+    restoreClose.setAttribute('aria-label',lang==='ko'?'음악 플레이어 닫기':lang==='th'?'ปิดเครื่องเล่นเพลง':'Close music player');
+    $('[data-action="minimize"]').setAttribute('aria-label',lang==='ko'?'최소화':lang==='th'?'ย่อหน้าต่าง':'Minimize');
+  }
+  new MutationObserver(updateRestoreButton).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  restoreOpen.addEventListener('click',()=>{
+    player.hidden=false;opened=true;restoreButton.hidden=true;
+    playingState();$('[data-action="minimize"]').focus();
+  });
+  restoreClose.addEventListener('click',close);
+  function close() { audio.pause(); player.hidden = true; opened = false; restoreButton.hidden=true; resetVisualizer(); if (wasFocus?.isConnected) wasFocus.focus(); }
   player.addEventListener('click',event => {
     const button = event.target.closest('[data-action]'); if (!button || button.disabled) return;
     switch(button.dataset.action) {
+      case 'minimize': player.hidden=true;opened=false;restoreButton.hidden=false;resetVisualizer();updateRestoreButton();restoreOpen.focus();break;
       case 'close': close(); break;
       case 'maximize': player.classList.toggle('music-expanded'); player.style.left='';player.style.top='';player.style.transform='';player.style.width='';player.style.height=''; break;
       case 'refresh': load(); break;
@@ -216,7 +246,7 @@
   };
   function openPlayer() {
     search.value=previousSearch||'Sullin';
-    wasFocus=document.activeElement;player.hidden=false;opened=true;$('[data-action="close"]').focus();
+    wasFocus=document.activeElement;player.hidden=false;opened=true;restoreButton.hidden=true;playingState();$('[data-action="close"]').focus();
   }
   let resumeSearch = false, searchRequest = 0;
   form.addEventListener('submit',event=>{
@@ -278,5 +308,6 @@
   for(const name of ['pointerup','pointercancel','lostpointercapture'])player.addEventListener(name,()=>{resizing=null;player.classList.remove('music-resizing');});
   window.addEventListener('resize',()=>{player.style.left='';player.style.top='';player.style.transform='';player.style.width='';player.style.height='';});
   renderList();
+  updateRestoreButton();
   load(true);
 })();

@@ -9,7 +9,9 @@ const desktopSettingsSlot = settingsToggle.parentElement;
 const mobileMenuSlot = document.getElementById('mobile-menu-slot');
 const mobileLayout = window.matchMedia('(max-width:740px)');
 function syncMobileChrome() {
-  (mobileLayout.matches ? mobileMenuSlot : desktopSettingsSlot).append(settingsToggle);
+  (mobileLayout.matches ? document.querySelector('.browser-address') : desktopSettingsSlot).append(settingsToggle);
+  const count = document.getElementById('result-count');
+  (mobileLayout.matches ? document.querySelector('.results-layout') : document.querySelector('.search-results')).prepend(count);
 }
 mobileLayout.addEventListener('change', syncMobileChrome);
 syncMobileChrome();
