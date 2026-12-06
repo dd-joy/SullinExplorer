@@ -46,7 +46,20 @@ export async function deployPages({ env = process.env, request = fetch, wait = m
   throw new Error('Pages deployment did not finish within six minutes.');
 }
 
+export async function deployWithRetry({ deploy = deployPages, wait = ms => new Promise(resolve => setTimeout(resolve,ms)), log = console.warn } = {}) {
+  for (let attempt=1;attempt<=3;attempt++) {
+    try { return await deploy(); }
+    catch (error) {
+      // Permissions and configuration errors require a fix, not another deployment.
+      const transient = /Pages deployment failed: deployment_(failed|lost)$|HTTP 5\d\d/.test(error.message);
+      if (!transient || attempt===3) throw error;
+      log(`Pages publish attempt ${attempt} failed; retrying in 20 seconds: ${error.message}`);
+      await wait(20000);
+    }
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  try { const url = await deployPages(); console.log(`Pages deployment completed${url ? `: ${url}` : '.'}`); }
+  try { const url = await deployWithRetry(); console.log(`Pages deployment completed${url ? `: ${url}` : '.'}`); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }
