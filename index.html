@@ -48,6 +48,7 @@
   </header>
   <section class="browser-chrome" aria-label="브라우저 도구 모음">
     <div class="browser-toolbar">
+      <button id="mobile-home" class="mobile-chrome-control" type="button" aria-label="Nungle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8M6 9v12h4v-7h4v7h4V9"/></svg></button>
       <div class="browser-controls" aria-hidden="true">
         <img class="nav-back" src="goto.png" alt="" width="44" height="44" draggable="false">
         <img class="nav-forward" src="goto.png" alt="" width="36" height="36" draggable="false">
@@ -77,6 +78,8 @@
         </div>
         <button class="browser-new-tab" type="button" disabled aria-label="새 탭"></button>
       </div>
+      <span class="mobile-tab-count" aria-hidden="true">1</span>
+      <div id="mobile-menu-slot"></div>
     </div>
     <nav class="browser-bookmarks" aria-label="북마크">
       <a class="bookmark" href="https://www.youtube.com/@triplescosmos">

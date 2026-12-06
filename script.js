@@ -5,6 +5,18 @@ const windows7Toggle = document.getElementById('windows7-mode');
 const languageOption = document.getElementById('language-option');
 const fullscreenToggle = document.getElementById('fullscreen-mode');
 const fullscreenStatus = document.getElementById('fullscreen-status');
+const desktopSettingsSlot = settingsToggle.parentElement;
+const mobileMenuSlot = document.getElementById('mobile-menu-slot');
+const mobileLayout = window.matchMedia('(max-width:740px)');
+function syncMobileChrome() {
+  (mobileLayout.matches ? mobileMenuSlot : desktopSettingsSlot).append(settingsToggle);
+}
+mobileLayout.addEventListener('change', syncMobileChrome);
+syncMobileChrome();
+document.getElementById('mobile-home').addEventListener('click', () => {
+  document.querySelector('.home').scrollTo({ top:0, behavior:'smooth' });
+  document.getElementById('search-query').focus({ preventScroll:true });
+});
 const languages = ['ko', 'en', 'th'];
 const translations = {
   ko: { language: '언어: 한국어', darkMode: '다크모드', windows7Mode: 'Windows 7 모드', settings: '설정', options: '설정 옵션', firstNun: '@첫눈' },
